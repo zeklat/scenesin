@@ -1,6 +1,6 @@
-# Retro PS1 Game Style (`retro-ps1`)
+# Retro PS1 2D Game Style (`retro-ps1`)
 
-Nostalgic 1998 PlayStation 1 / 16-bit RPG storytelling style for viral Reels & Shorts.
+Nostalgic 1998 PlayStation 1 **2D** RPG & CRT storytelling style for viral Reels & Shorts (2D character sprites & portraits inside a retro CRT viewport — not real-time 3D).
 
 ## Visual DNA
 - **Low-Poly / Dithered Character Viewport:** Crisp 4:3 or square retro CRT game viewport framing low-poly PS1 characters (generated via `image-generator` or real retro-filtered photos).
