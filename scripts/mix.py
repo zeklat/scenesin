@@ -92,14 +92,64 @@ def gen_sparkle(dur=0.26):
     return out
 
 
+def gen_paper_rip(dur=0.24):
+    """Crisp cardstock tear / paper-rip transition sound (high-passed crinkled noise + fiber bursts)."""
+    n = int(dur * SR)
+    out = [0.0] * n
+    rng = random.Random(101)
+    prev = 0.0
+    lp = 0.0
+    for i in range(n):
+        t = i / SR
+        p = i / max(1, n - 1)
+        white = rng.uniform(-1.0, 1.0)
+        # High-pass for crisp paper fiber texture
+        hp = white - 0.72 * prev
+        prev = white
+        # Soften extreme harshness slightly
+        lp = lp + 0.55 * (hp - lp)
+        # Rapid irregular fiber-tear crackle envelope
+        crackle = 0.60 + 0.40 * abs(math.sin(t * 175.0 + math.sin(t * 43.0) * 3.0))
+        env = math.sin(min(1.0, p * 6.0) * math.pi * 0.5) * ((1.0 - p) ** 1.35)
+        out[i] = lp * crackle * env * 0.62
+    return out
+
+
+def gen_paper_flip(dur=0.19):
+    """Crisp page-turn / thick paper slide-and-snap transition sound."""
+    n = int(dur * SR)
+    out = [0.0] * n
+    rng = random.Random(202)
+    prev = 0.0
+    lp = 0.0
+    for i in range(n):
+        t = i / SR
+        p = i / max(1, n - 1)
+        white = rng.uniform(-1.0, 1.0)
+        hp = white - 0.65 * prev
+        prev = white
+        lp = lp + (0.28 + 0.35 * p) * (hp - lp)
+        # Two-stage rustle + crisp paper settle snap
+        rustle = math.sin(p * math.pi) ** 1.4
+        snap = math.exp(-((p - 0.72) ** 2) / 0.008) * 0.9
+        out[i] = lp * (rustle * 0.65 + snap * 0.55) * 0.68
+    return out
+
+
 SFX_MAP = {
     'whoosh': gen_whoosh,
     'slide': gen_whoosh,
     'pop': gen_pop,
     'tock': gen_tock,
+    'tick': gen_tock,
     'slam': gen_slam,
     'thud': gen_slam,
     'sparkle': gen_sparkle,
+    'chime': gen_sparkle,
+    'paper': gen_paper_flip,
+    'page': gen_paper_flip,
+    'rip': gen_paper_rip,
+    'crumple': gen_paper_rip,
 }
 
 

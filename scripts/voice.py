@@ -87,18 +87,27 @@ def ensure_kokoro_models():
 
 
 async def generate_edge_line(edge_tts, text, voice_name, rate_str, mp3_path):
-    """Synthesize a single line with Edge-TTS and collect exact WordBoundary timestamps."""
-    communicate = edge_tts.Communicate(text, voice_name, rate=rate_str)
-    boundaries = []
-    with open(mp3_path, 'wb') as f:
-        async for chunk in communicate.stream():
-            if chunk['type'] == 'audio':
-                f.write(chunk['data'])
-            elif chunk['type'] == 'WordBoundary':
-                s = chunk['offset'] / 10_000_000.0
-                d = chunk['duration'] / 10_000_000.0
-                boundaries.append({'w': chunk['text'], 's': s, 'e': s + d})
-    return boundaries
+    """Synthesize a single line with Edge-TTS and collect exact WordBoundary timestamps (with 5x backoff retry)."""
+    last_err = None
+    for attempt in range(5):
+        try:
+            communicate = edge_tts.Communicate(text, voice_name, rate=rate_str)
+            boundaries = []
+            with open(mp3_path, 'wb') as f:
+                async for chunk in communicate.stream():
+                    if chunk['type'] == 'audio':
+                        f.write(chunk['data'])
+                    elif chunk['type'] == 'WordBoundary':
+                        s = chunk['offset'] / 10_000_000.0
+                        d = chunk['duration'] / 10_000_000.0
+                        boundaries.append({'w': chunk['text'], 's': s, 'e': s + d})
+            if mp3_path.stat().st_size > 100:
+                return boundaries
+            raise RuntimeError("Empty audio file received")
+        except Exception as e:
+            last_err = e
+            await asyncio.sleep(1.5 * (attempt + 1))
+    raise last_err
 
 
 def read_wav_pcm(wav_path):
@@ -144,18 +153,37 @@ async def generate_edge_project(proj, script, voice_name):
     lines_out = []
     words_out = []
 
+    cache_dir = data_dir / '_cache'
+    cache_dir.mkdir(exist_ok=True, parents=True)
+    import hashlib
+
+    total_lines = len(script['lines'])
     for i, ln in enumerate(script['lines']):
         text = ln['text']
+        key = hashlib.md5(f"{voice_name}|{rate_str}|{text}".encode('utf-8')).hexdigest()[:12]
+        c_wav = cache_dir / f'line_{i}_{key}.wav'
+        c_json = cache_dir / f'line_{i}_{key}.json'
         mp3_tmp = data_dir / f'_line_{i}.mp3'
-        wav_tmp = data_dir / f'_line_{i}.wav'
 
-        boundaries = await generate_edge_line(edge_tts, text, voice_name, rate_str, mp3_tmp)
-        subprocess.run(
-            [ffmpeg, '-v', 'error', '-y', '-i', str(mp3_tmp), '-ar', str(SR), '-ac', '1', '-sample_fmt', 's16', str(wav_tmp)],
-            check=True
-        )
-        pcm, _ = read_wav_pcm(wav_tmp)
+        if c_wav.exists() and c_json.exists() and c_wav.stat().st_size > 100:
+            boundaries = json.loads(c_json.read_text(encoding='utf-8'))
+        else:
+            boundaries = await generate_edge_line(edge_tts, text, voice_name, rate_str, mp3_tmp)
+            subprocess.run(
+                [ffmpeg, '-v', 'error', '-y', '-i', str(mp3_tmp), '-ar', str(SR), '-ac', '1', '-sample_fmt', 's16', str(c_wav)],
+                check=True
+            )
+            c_json.write_text(json.dumps(boundaries), encoding='utf-8')
+            try:
+                mp3_tmp.unlink()
+            except Exception:
+                pass
+            if i < total_lines - 1:
+                await asyncio.sleep(0.45)
+
+        pcm, _ = read_wav_pcm(c_wav)
         dur = (len(pcm) // 2) / SR
+        print(f"  [{i + 1}/{total_lines}] {dur:.2f}s", flush=True)
 
         start_t = cursor
         end_t = cursor + dur
@@ -182,15 +210,9 @@ async def generate_edge_project(proj, script, voice_name):
         cursor = end_t
 
         gap = float(ln.get('gap', default_gap))
-        if i < len(script['lines']) - 1:
+        if i < total_lines - 1:
             pcm_chunks.append(b'\x00' * (int(gap * SR) * 2))
             cursor += gap
-
-        for tmp in (mp3_tmp, wav_tmp):
-            try:
-                tmp.unlink()
-            except Exception:
-                pass
 
     # Outro silence
     pcm_chunks.append(b'\x00' * (int(outro * SR) * 2))

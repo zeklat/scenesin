@@ -59,20 +59,39 @@ Every project rendered with `scenesin` has instant access to studio-grade librar
 
 ---
 
-## 🎨 10+ Visual Styles
+## 🎨 Visual Style Gallery (Real Rendered Previews)
 
-```text
- 1. ⚡ Kinetic Typography        Bold titles, neon highlights, spring physics & animated counters
- 2. 💻 Tech / Software Explainer VS Code typing, terminal logs, live laptop websites & API nodes
- 3. 🕹️ Stick Story (Stickman)    Expressive stickman actors, day/night rooms & gold step cards
- 4. 🎨 2D Cartoon Animation      Flat vector characters, x-ray cutaways & animated storytelling
- 5. 🌐 3D Explainer              Three.js procedural meshes, orbiting cameras & volumetric lighting
- 6. 📊 Infographics & Data Viz   Animated rising bar charts, circular donut gauges & KPI cards
- 7. 📜 Documentary / Paper Cut   Torn paper textures, real Ken Burns photos & archival timelines
- 8. 🗺️ Maps & Geography          Curved flight routes, borders & pulsating GPS radar pins
- 9. 🔬 Scientific Visualization  3D glowing organs, DNA helices, molecular bonds & physics
-10. 🔀 Smart Auto-Mix (Cinema)   Blends styles + live websites + company logos + real photos!
-```
+Every style below is rendered 100% locally in code with `scenesin` at `0` dropped frames:
+
+### 9:16 Vertical Styles (Reels / Shorts / TikTok)
+
+| 📜 True Paper-Cut Collage | ✏️ Rough.js Sketchbook | ⚡ Kinetic Monochrome |
+| :---: | :---: | :---: |
+| <img src="docs/styles/paper-cutout.jpg" width="240" alt="Paper-Cutout Style"/> | <img src="docs/styles/rough-sketchbook.jpg" width="240" alt="Rough.js Sketchbook Style"/> | <img src="docs/styles/kinetic-typography.jpg" width="240" alt="Kinetic Typography Style"/> |
+| Kraft parchment, torn cutouts, halftone photos, scotch tape & paper-rip SFX | Architect blueprint paper, 6fps hand-drawn ink boil, hachure fills & taped scraps | Bold kinetic reveals, parallel agent grids & high-contrast word-synced karaoke |
+
+| 💻 Tech / Software Explainer | 🔴 Dark Cyber Thriller | 📊 Infographics & Data Viz |
+| :---: | :---: | :---: |
+| <img src="docs/styles/tech-explainer.jpg" width="240" alt="Tech Explainer Style"/> | <img src="docs/styles/dark-cyber.jpg" width="240" alt="Dark Cyber Thriller Style"/> | <img src="docs/styles/infographics.jpg" width="240" alt="Infographics Style"/> |
+| Custom chip diagrams, MoE matrices, live coding terminals & hardware telemetry | Obsidian intelligence HUD, glowing locks, CRT scanlines & glitch transitions | Animated benchmark leaderboards, KPI counters & neon comparison bars |
+
+| 🌐 3D WebGL Explainer (Three.js) | 🕹️ Stick Story (Stickman) | 🎨 2D Illustrated / Sci-Fi |
+| :---: | :---: | :---: |
+| <img src="docs/styles/3d-explainer.jpg" width="240" alt="3D Explainer Style"/> | <img src="docs/styles/stick-story.jpg" width="240" alt="Stick Story Style"/> | <img src="docs/styles/cartoon-2d.jpg" width="240" alt="2D Cartoon Style"/> |
+| Real Three.js 3D meshes, volumetric lighting & orbiting cameras | Expressive animated stickman characters & rapid visual storytelling | Illustrated characters, live audio waveforms & dramatic sci-fi frames |
+
+| 🗺️ Maps & Global Networks | 🔀 Smart Auto-Mix (Cinema) |
+| :---: | :---: |
+| <img src="docs/styles/maps-geo.jpg" width="240" alt="Maps & Geo Style"/> | <img src="docs/styles/cinema-automix.jpg" width="240" alt="Smart Auto-Mix Style"/> |
+| Spinning wireframe globes, orbital data arcs & geopolitical callouts | Blends motion graphics, live website snaps, logos & real photos |
+
+### 16:9 Widescreen YouTube Documentary (`1920 × 1080`)
+
+<p align="center">
+  <img src="docs/styles/youtube-16x9-doc.jpg" width="760" alt="16:9 YouTube Documentary Style"/>
+</p>
+
+> Full 5–10 minute `16:9` documentaries with chapter progress HUDs, real portraits, brand logos, animated diagrams, and frame-accurate `.srt` YouTube CC export.
 
 ---
 
