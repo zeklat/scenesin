@@ -61,42 +61,53 @@ Every project rendered with `scenesin` has instant access to studio-grade librar
 
 ## 🎨 Visual Style Gallery (Real Rendered Previews)
 
-Every style below is rendered 100% locally in code with `scenesin` at `0` dropped frames:
+Every style below is rendered 100% locally in code with `scenesin` at `0` dropped frames.
+
+### ⭐ Recommended Styles from the Developer
+
+> My personal top picks for highest retention on Reels, Shorts, and YouTube:
+> - **🎞️ Motion Graphic** (`motion-graphic`) — Luxury monochrome satin paper, dappled sunlit leaves, 5-tier serif/sans typography & studio SFX
+> - **🔵 Canvas Minimal** (`canvas-minimal`) — Cool paper, obsidian dark & electric ultramarine worlds with nested editorial typography
+> - **📜 True Paper-Cut Collage** (`paper-cutout`) — Warm kraft parchment, jagged hand-torn cutouts, halftone photos, scotch tape & paper-rip SFX
+> - **✏️ Rough.js Sketchbook** (`rough-sketchbook`) — Architect blueprint paper, live hand-drawn ink boil, hachure fills & taped paper scraps
+> - **🔀 Cinematic Mix — Light Mode & Dark Mode** (`auto-mix`) — Dynamic blend of light editorial & dark cyber motion graphics, live website snaps, logos & real photos
+
+---
 
 ### 9:16 Vertical Styles (Reels / Shorts / TikTok)
 
-| 🎞️ Motion Graphic *(NEW)* | 🔵 Canvas Minimal *(NEW)* | 🎮 Retro PS1 Game *(NEW)* |
+| 🎞️ Motion Graphic *(Recommended)* | 🔵 Canvas Minimal *(Recommended)* | 🧊 Sculta 3D *(NEW)* |
 | :---: | :---: | :---: |
-| <img src="docs/styles/motion-graphic.jpg" width="240" alt="Motion Graphic Style"/> | <img src="docs/styles/canvas-minimal.jpg" width="240" alt="Canvas Minimal Style"/> | <img src="docs/styles/retro-ps1.jpg" width="240" alt="Retro PS1 Style"/> |
-| Monochrome satin paper, sunlit leaf shadows, 5-tier serif/sans & studio SFX | Electric ultramarine, obsidian & cool paper worlds with nested editorial type | 1998 PlayStation low-poly CRT viewport, RPG dialogue box & phosphor scanlines |
+| <img src="docs/styles/motion-graphic.jpg" width="240" alt="Motion Graphic Style"/> | <img src="docs/styles/canvas-minimal.jpg" width="240" alt="Canvas Minimal Style"/> | <img src="docs/styles/sculta-3d.jpg" width="240" alt="Sculta 3D Style"/> |
+| Monochrome satin paper, sunlit leaf shadows, 5-tier serif/sans & studio SFX | Electric ultramarine, obsidian & cool paper worlds with nested editorial type | Procedural PBR 3D CAD studio meshes, Sculta-Pipe telemetry & WebGL orbit |
 
-| 📜 True Paper-Cut Collage | ✏️ Rough.js Sketchbook | ⚡ Kinetic Monochrome |
+| 📜 True Paper-Cut Collage *(Recommended)* | ✏️ Rough.js Sketchbook *(Recommended)* | 🎮 Retro PS1 2D Game *(2D)* |
 | :---: | :---: | :---: |
-| <img src="docs/styles/paper-cutout.jpg" width="240" alt="Paper-Cutout Style"/> | <img src="docs/styles/rough-sketchbook.jpg" width="240" alt="Rough.js Sketchbook Style"/> | <img src="docs/styles/kinetic-typography.jpg" width="240" alt="Kinetic Typography Style"/> |
-| Kraft parchment, torn cutouts, halftone photos, scotch tape & paper-rip SFX | Architect blueprint paper, 6fps hand-drawn ink boil, hachure fills & taped scraps | Bold kinetic reveals, parallel agent grids & high-contrast word-synced karaoke |
+| <img src="docs/styles/paper-cutout.jpg" width="240" alt="Paper-Cutout Style"/> | <img src="docs/styles/rough-sketchbook.jpg" width="240" alt="Rough.js Sketchbook Style"/> | <img src="docs/styles/retro-ps1.jpg" width="240" alt="Retro PS1 2D Style"/> |
+| Kraft parchment, torn cutouts, halftone photos, scotch tape & paper-rip SFX | Architect blueprint paper, 6fps hand-drawn ink boil, hachure fills & taped scraps | 1998 PlayStation 2D CRT viewport, pixel RPG dialogue box & phosphor scanlines |
 
-| 💻 Tech / Software Explainer | 🔴 Dark Cyber Thriller | 📊 Infographics & Data Viz |
+| ⚡ Kinetic Monochrome | 💻 Tech / Software Explainer | 🔴 Dark Cyber Thriller |
 | :---: | :---: | :---: |
-| <img src="docs/styles/tech-explainer.jpg" width="240" alt="Tech Explainer Style"/> | <img src="docs/styles/dark-cyber.jpg" width="240" alt="Dark Cyber Thriller Style"/> | <img src="docs/styles/infographics.jpg" width="240" alt="Infographics Style"/> |
-| Custom chip diagrams, MoE matrices, live coding terminals & hardware telemetry | Obsidian intelligence HUD, glowing locks, CRT scanlines & glitch transitions | Animated benchmark leaderboards, KPI counters & neon comparison bars |
+| <img src="docs/styles/kinetic-typography.jpg" width="240" alt="Kinetic Typography Style"/> | <img src="docs/styles/tech-explainer.jpg" width="240" alt="Tech Explainer Style"/> | <img src="docs/styles/dark-cyber.jpg" width="240" alt="Dark Cyber Thriller Style"/> |
+| Bold kinetic reveals, parallel agent grids & high-contrast word-synced karaoke | Custom chip diagrams, MoE matrices, live coding terminals & hardware telemetry | Obsidian intelligence HUD, glowing locks, CRT scanlines & glitch transitions |
 
-| 🌐 3D WebGL Explainer (Three.js) | 🕹️ Stick Story (Stickman) | 🎨 2D Illustrated / Sci-Fi |
+| 📊 Infographics & Data Viz | 🌐 3D WebGL Explainer (Three.js) | 🕹️ Stick Story (Stickman) |
 | :---: | :---: | :---: |
-| <img src="docs/styles/3d-explainer.jpg" width="240" alt="3D Explainer Style"/> | <img src="docs/styles/stick-story.jpg" width="240" alt="Stick Story Style"/> | <img src="docs/styles/cartoon-2d.jpg" width="240" alt="2D Cartoon Style"/> |
-| Real Three.js 3D meshes, volumetric lighting & orbiting cameras | Expressive animated stickman characters & rapid visual storytelling | Illustrated characters, live audio waveforms & dramatic sci-fi frames |
+| <img src="docs/styles/infographics.jpg" width="240" alt="Infographics Style"/> | <img src="docs/styles/3d-explainer.jpg" width="240" alt="3D Explainer Style"/> | <img src="docs/styles/stick-story.jpg" width="240" alt="Stick Story Style"/> |
+| Animated benchmark leaderboards, KPI counters & neon comparison bars | Real Three.js 3D meshes, volumetric lighting & orbiting cameras | Expressive animated stickman characters & rapid visual storytelling |
 
-| 🗺️ Maps & Global Networks | 🔀 Smart Auto-Mix (Cinema) |
-| :---: | :---: |
-| <img src="docs/styles/maps-geo.jpg" width="240" alt="Maps & Geo Style"/> | <img src="docs/styles/cinema-automix.jpg" width="240" alt="Smart Auto-Mix Style"/> |
-| Spinning wireframe globes, orbital data arcs & geopolitical callouts | Blends motion graphics, live website snaps, logos & real photos |
+| 🎨 2D Illustrated / Sci-Fi | 🗺️ Maps & Global Networks | 🔀 Cinematic Mix *(Light & Dark)* |
+| :---: | :---: | :---: |
+| <img src="docs/styles/cartoon-2d.jpg" width="240" alt="2D Cartoon Style"/> | <img src="docs/styles/maps-geo.jpg" width="240" alt="Maps & Geo Style"/> | <img src="docs/styles/cinema-automix.jpg" width="240" alt="Cinematic Mix Style"/> |
+| Illustrated characters, live audio waveforms & dramatic sci-fi frames | Spinning wireframe globes, orbital data arcs & geopolitical callouts | Blends light & dark motion graphics, live website snaps, logos & real photos |
 
-### 16:9 Widescreen YouTube Documentary (`1920 × 1080`)
+### 16:9 Widescreen YouTube (`1920 × 1080` — Motion Graphic Editorial)
 
 <p align="center">
-  <img src="docs/styles/youtube-16x9-doc.jpg" width="760" alt="16:9 YouTube Documentary Style"/>
+  <img src="docs/styles/youtube-16x9-doc.jpg" width="760" alt="16:9 Motion Graphic YouTube Style"/>
 </p>
 
-> Full 5–10 minute `16:9` documentaries with chapter progress HUDs, real portraits, brand logos, animated diagrams, and frame-accurate `.srt` YouTube CC export.
+> Full 5–10 minute `16:9` YouTube essays & documentaries in Motion Graphic, Paper-Cut, or Dark Cyber styles — with chapter HUDs, real portraits, brand logos, studio SFX, and frame-accurate `.srt` YouTube CC export.
 
 ---
 
