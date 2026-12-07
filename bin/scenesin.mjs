@@ -18,7 +18,8 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const STYLES = [
   { id: 'motion-graphic', name: 'Motion Graphic (Luxury Editorial)', desc: 'Monochrome satin paper, sunlit leaf shadows, 5-tier serif/sans type' },
   { id: 'canvas-minimal', name: 'Canvas Minimal (Ultramarine)', desc: 'Cool paper, obsidian & ultramarine worlds, nested editorial type' },
-  { id: 'retro-ps1', name: 'Retro PS1 Game (1998 RPG)', desc: 'Low-poly PS1 CRT viewport, RPG dialogue box & retro HUD' },
+  { id: 'sculta-3d', name: 'Sculta 3D (AI CAD Studio)', desc: 'Procedural PBR 3D CAD meshes, Sculta-Pipe telemetry & WebGL orbit' },
+  { id: 'retro-ps1', name: 'Retro PS1 2D Game (1998 RPG)', desc: '2D low-poly PS1 CRT viewport, RPG dialogue box & retro HUD' },
   { id: 'kinetic-typography', name: 'Kinetic Typography', desc: 'Bold titles, neon highlights, dynamic spring text, counters' },
   { id: 'tech-explainer', name: 'Technology / Software Explainer', desc: 'Code editor, terminal, laptop website demos, API diagrams' },
   { id: 'stick-story', name: 'Stick Story (Stickman Animation)', desc: 'Expressive stickman actors, room sets, gold step cards' },
