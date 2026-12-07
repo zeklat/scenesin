@@ -74,6 +74,10 @@ export async function runCapture(projectRoot, args = []) {
           f = ENGINE_ALIASES[u];
         } else if (VENDOR_ALIASES[u]) {
           f = path.join(NODE_MODULES_ROOT, VENDOR_ALIASES[u]);
+        } else if (u.startsWith('/vendor/fonts/') || u.startsWith('/vendor/overlays/') || u.startsWith('/vendor/icons/')) {
+          const assetsRoot = path.join(ENGINE_REPO_ROOT, 'assets');
+          const candidate = path.join(assetsRoot, u.slice('/vendor/'.length));
+          if (candidate.startsWith(assetsRoot)) f = candidate;
         } else if (u.startsWith('/node_modules/')) {
           const candidate = path.join(NODE_MODULES_ROOT, u.slice('/node_modules/'.length));
           if (candidate.startsWith(NODE_MODULES_ROOT)) f = candidate;

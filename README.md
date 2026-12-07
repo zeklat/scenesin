@@ -65,6 +65,11 @@ Every style below is rendered 100% locally in code with `scenesin` at `0` droppe
 
 ### 9:16 Vertical Styles (Reels / Shorts / TikTok)
 
+| 🎞️ Motion Graphic *(NEW)* | 🔵 Canvas Minimal *(NEW)* | 🎮 Retro PS1 Game *(NEW)* |
+| :---: | :---: | :---: |
+| <img src="docs/styles/motion-graphic.jpg" width="240" alt="Motion Graphic Style"/> | <img src="docs/styles/canvas-minimal.jpg" width="240" alt="Canvas Minimal Style"/> | <img src="docs/styles/retro-ps1.jpg" width="240" alt="Retro PS1 Style"/> |
+| Monochrome satin paper, sunlit leaf shadows, 5-tier serif/sans & studio SFX | Electric ultramarine, obsidian & cool paper worlds with nested editorial type | 1998 PlayStation low-poly CRT viewport, RPG dialogue box & phosphor scanlines |
+
 | 📜 True Paper-Cut Collage | ✏️ Rough.js Sketchbook | ⚡ Kinetic Monochrome |
 | :---: | :---: | :---: |
 | <img src="docs/styles/paper-cutout.jpg" width="240" alt="Paper-Cutout Style"/> | <img src="docs/styles/rough-sketchbook.jpg" width="240" alt="Rough.js Sketchbook Style"/> | <img src="docs/styles/kinetic-typography.jpg" width="240" alt="Kinetic Typography Style"/> |

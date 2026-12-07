@@ -153,6 +153,44 @@ SFX_MAP = {
 }
 
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+STUDIO_SFX = {
+    'subboom': 'subboom_1.wav',
+    'riser': 'riser_1.wav',
+    'riser2': 'riser_2.wav',
+    'impact': 'impact_2.wav',
+    'impact_bass': 'impact-bass-1.mp3',
+    'swish': 'swish_1.wav',
+    'sweepdown': 'sweepdown_1.wav',
+}
+
+
+def load_studio_sfx(filename):
+    """Decode any studio WAV/MP3 from assets/sfx/ to 24kHz mono float list via bundled FFmpeg."""
+    import glob, shutil, subprocess
+    src = REPO_ROOT / 'assets' / 'sfx' / filename
+    if not src.exists():
+        return None
+    ff = None
+    for m in glob.glob(str(REPO_ROOT / 'node_modules' / '@ffmpeg-installer' / '*' / 'ffmpeg*')):
+        if Path(m).is_file() and not m.endswith('.js'):
+            ff = m
+            break
+    ff = ff or shutil.which('ffmpeg') or 'ffmpeg'
+    try:
+        res = subprocess.run(
+            [ff, '-v', 'error', '-i', str(src), '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'],
+            capture_output=True, check=True
+        )
+        n = len(res.stdout) // 2
+        if n > 0:
+            samps = struct.unpack(f'<{n}h', res.stdout)
+            return [s / 32768.0 for s in samps]
+    except Exception:
+        pass
+    return None
+
+
 def main():
     proj = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
     script = json.loads((proj / 'script.json').read_text(encoding='utf-8'))
@@ -181,14 +219,17 @@ def main():
             for i in range(limit):
                 mix[i] += (samples[i] / 32768.0) * 0.92
 
-    # 2. Mix procedural SFX if enabled
+    # 2. Mix studio + procedural SFX if enabled
     if script.get('sfx', True) is not False and cues:
         cache = {}
         for c in cues:
-            ctype = c.get('type', 'pop')
-            fn = SFX_MAP.get(ctype, gen_pop)
+            ctype = c.get('type', c.get('kind', 'pop'))
             if ctype not in cache:
-                cache[ctype] = fn()
+                buf = load_studio_sfx(STUDIO_SFX[ctype]) if ctype in STUDIO_SFX else None
+                if buf is None:
+                    fn = SFX_MAP.get(ctype, gen_pop)
+                    buf = fn()
+                cache[ctype] = buf
             buf = cache[ctype]
             gain = float(c.get('gain', 0.5)) * 0.65
             start_idx = max(0, int(float(c.get('at', c.get('t', 0.0))) * SR))
